@@ -1,0 +1,342 @@
+{
+  "info": {
+    "_postman_id": "9d7c80de-abea-4841-b039-173cd0a01bc4",
+    "name": "Global Booking collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "46715270",
+    "_collection_link": "https://go.postman.co/collection/46715270-9d7c80de-abea-4841-b039-173cd0a01bc4?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Conflict Detection",
+      "item": [
+        {
+          "name": "Create offering",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"courseId\": 1,\n    \"title\": \"Sunday Batch\",\n    \"teacherTimezone\": \"Asia/Kolkata\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/teachers/1/offerings",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "teachers",
+                "1",
+                "offerings"
+              ]
+            },
+            "description": "Generated from cURL: curl --location 'http://localhost:8080/api/teachers/1/offerings' \\\n--header 'Content-Type: application/json' \\\n--data '{\n    \"courseId\": 1,\n    \"title\": \"Sunday Batch\",\n    \"teacherTimezone\": \"Asia/Kolkata\"\n}'"
+          },
+          "response": []
+        },
+        {
+          "name": "Adding Overlapping Session",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"start\": \"2026-06-06T18:30:00+05:30\",\n    \"end\": \"2026-06-06T19:30:00+05:30\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/offerings/2/sessions",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "offerings",
+                "2",
+                "sessions"
+              ]
+            },
+            "description": "Generated from cURL: curl --location 'http://localhost:8080/api/offerings/2/sessions' \\\n--header 'Content-Type: application/json' \\\n--data '{\n    \"start\": \"2026-06-06T18:30:00+05:30\",\n    \"end\": \"2026-06-06T19:30:00+05:30\"\n}'"
+          },
+          "response": []
+        },
+        {
+          "name": "Book Conflicting Offering",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"offeringId\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/parents/1/bookings",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "parents",
+                "1",
+                "bookings"
+              ]
+            },
+            "description": "Generated from cURL: curl --location 'http://localhost:8080/api/parents/1/bookings' \\\n--header 'Content-Type: application/json' \\\n--data '{\n    \"offeringId\": 2\n}'"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Create Offerings",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"courseId\": 1,\n    \"title\": \"Saturday Batch\",\n    \"teacherTimezone\": \"Asia/Kolkata\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/teachers/1/offerings",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "teachers",
+            "1",
+            "offerings"
+          ]
+        },
+        "description": "Generated from cURL: curl --location 'http://localhost:8080/api/teachers/1/offerings' \\\n--header 'Content-Type: application/json' \\\n--data '{\n    \"courseId\": 1,\n    \"title\": \"Saturday Batch\",\n    \"teacherTimezone\": \"Asia/Kolkata\"\n}'"
+      },
+      "response": []
+    },
+    {
+      "name": "Add Session",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"start\": \"2026-06-06T18:00:00+05:30\",\n    \"end\": \"2026-06-06T19:00:00+05:30\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/offerings/1/sessions",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "offerings",
+            "1",
+            "sessions"
+          ]
+        },
+        "description": "Generated from cURL: curl --location 'http://localhost:8080/api/offerings/1/sessions' \\\n--header 'Content-Type: application/json' \\\n--data '{\n    \"start\": \"2026-06-06T18:00:00+05:30\",\n    \"end\": \"2026-06-06T19:00:00+05:30\"\n}'"
+      },
+      "response": []
+    },
+    {
+      "name": "Add Second Session",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"start\": \"2026-06-13T18:00:00+05:30\",\n    \"end\": \"2026-06-13T19:00:00+05:30\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/offerings/1/sessions",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "offerings",
+            "1",
+            "sessions"
+          ]
+        },
+        "description": "Generated from cURL: curl --location 'http://localhost:8080/api/offerings/1/sessions' \\\n--header 'Content-Type: application/json' \\\n--data '{\n    \"start\": \"2026-06-13T18:00:00+05:30\",\n    \"end\": \"2026-06-13T19:00:00+05:30\"\n}'"
+      },
+      "response": []
+    },
+    {
+      "name": "Get Teacher Offerings",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/teachers/1/offerings",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "teachers",
+            "1",
+            "offerings"
+          ]
+        },
+        "description": "Generated from cURL: curl --location 'http://localhost:8080/api/teachers/1/offerings'"
+      },
+      "response": []
+    },
+    {
+      "name": "Get All Offerings",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/offerings",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "offerings"
+          ]
+        },
+        "description": "Generated from cURL: curl --location 'http://localhost:8080/api/offerings'"
+      },
+      "response": []
+    },
+    {
+      "name": "Book Offering",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"offeringId\": 1\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/parents/1/bookings",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "parents",
+            "1",
+            "bookings"
+          ]
+        },
+        "description": "Generated from cURL: curl --location 'http://localhost:8080/api/parents/1/bookings' \\\n--header 'Content-Type: application/json' \\\n--data '{\n    \"offeringId\": 1\n}'"
+      },
+      "response": []
+    },
+    {
+      "name": "Get Parent Bookings",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/parents/1/bookings",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "parents",
+            "1",
+            "bookings"
+          ]
+        },
+        "description": "Generated from cURL: curl --location 'http://localhost:8080/api/parents/1/bookings'"
+      },
+      "response": []
+    }
+  ]
+}
